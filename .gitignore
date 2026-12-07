@@ -1,0 +1,17 @@
+# Not published: game files and anything extracted or converted from them
+# (decrypted EBOOT, generated C, image.bin), build output, upstream checkouts,
+# release zips
+upstream/
+game/
+build/
+build-*/
+out/
+gen/
+release/
+*.iso
+*.cso
+*.chd
+__pycache__/
+.DS_Store
+pgo/
+icon.png

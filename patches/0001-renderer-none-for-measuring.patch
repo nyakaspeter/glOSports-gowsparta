@@ -1,0 +1,31 @@
+diff --git a/runtime/rt_main.c b/runtime/rt_main.c
+index 9f268e8..b2e2aca 100644
+--- a/runtime/rt_main.c
++++ b/runtime/rt_main.c
+@@ -426,7 +426,7 @@ int main(int argc, char **argv) {
+                         "              [--perf-csv frames.csv] [--profile] [--max-frames N] [--fast-forward N]\n"
+                         "              [--window [--scale N] [--fullscreen] [--nearest] [--shots dir]] [--input frame:buttons[:frames],...|file]\n"
+                         "              [--record-input file] [--save-slot NAME] [--icon file.png] [--controls file] [--no-stick-evade] [--skip-movies] [--language en|fr|es|...] [--confirm cross|circle]\n"
+-                        "              [--renderer soft|gpu|both] [--gpu-driver vulkan|direct3d12] [--gpu-compare-at N,N,...]\n"
++                        "              [--renderer soft|gpu|both|none] [--gpu-driver vulkan|direct3d12] [--gpu-compare-at N,N,...]\n"
+                         "              [--res-scale 1-8] [--fx-scale 1-8] [--msaa 2|4|8] [--aniso 2-16] [--lod-bias F] [--fxaa] [--sharpen 0-1]\n"
+                         "              [--hdr [auto|scrgb|hdr10]] [--paper-white NITS] [--peak-nits NITS] [--vsync] [--fps HZ]\n"
+                         "              [--aspect W:H [--hud-edges]] [--crt] [--show-fps] [--show-input] [--gpu-power low|high] [--texture-dump dir] [--texture-pack dir]\n"
+@@ -438,11 +438,15 @@ int main(int argc, char **argv) {
+                 argv[0], argv[0], argv[0]);
+         return 2;
+     }
++    /* none (glOSports-gowsparta): lists run and vertices are transformed, nothing is rasterised; measures the
++     * game thread without drawing */
++    int none = !strcmp(renderer, "none");
++    if (none) renderer = "soft";
+     if (strcmp(renderer, "soft") && strcmp(renderer, "gpu") && strcmp(renderer, "both")) {
+-        fprintf(stderr, "--renderer must be soft, gpu or both\n");
++        fprintf(stderr, "--renderer must be soft, gpu, both or none\n");
+         return 2;
+     }
+-    rt_ge_set_renderer(strcmp(renderer, "gpu") != 0, strcmp(renderer, "soft") != 0);
++    rt_ge_set_renderer(!none && strcmp(renderer, "gpu") != 0, strcmp(renderer, "soft") != 0);
+     o.host.gpu = strcmp(renderer, "soft") != 0;
+     o.frames.from_gpu = !strcmp(renderer, "gpu");
+     rt_ge_skip_draw = rt_fast_forward > 1;

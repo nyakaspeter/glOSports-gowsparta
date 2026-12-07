@@ -1,0 +1,6 @@
+[Entry]
+CATEGORY=Games
+NAME=God of War: Ghost of Sparta
+DESCRIPTION=Running natively via gow-psp-recomp
+COMMAND=/home/player/ports/gowsparta/start.sh
+ICON=/home/player/ports/gowsparta/icon.png
